@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products — SmartHome</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .product-stage {
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(9, 9, 11, 0.06);
+            border-radius: 18px;
+            height: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .product-stage img {
+            max-height: 300px;
+            width: auto;
+            object-fit: contain;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .custom-card:hover .product-stage img {
+            transform: scale(1.06);
+        }
+        .price-tag {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+        .filter-pill.active-filter {
+            background: #09090b;
+            color: #ffffff;
+            border-color: #09090b;
+        }
+        #cartBanner {
+            position: sticky;
+            top: 86px;
+            z-index: 900;
+        }
+    </style>
+</head>
+<body>
+    <header id="main-header" class="d-flex justify-content-between align-items-center px-4 py-2">
+        <div class="logo">SmartHome.</div>
+        <nav>
+            <a href="index.html" class="text-decoration-none">Home</a>
+            <a href="products.html" class="active text-decoration-none">Products</a>
+            <a href="contact.html" class="text-decoration-none">Register</a>
+            <a href="analytics.html" class="text-decoration-none">Analytics</a>
+        </nav>
+    </header>
+
+    <main class="container my-5" style="max-width: 1120px;">
+        <!-- Live Bag Status Bar (Appears when an item is added) -->
+        <div id="cartBanner" class="glass-panel px-4 py-3 mb-4" style="display:none;">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <span class="eyebrow d-block">Shopping Bag</span>
+                    <span id="cartSummary" class="fw-semibold small">0 items selected</span>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="fw-bold fs-5" id="cartTotal">$0</span>
+                    <button class="btn btn-glass-subtle py-1 px-3 small" onclick="clearCart()">Clear</button>
+                    <a href="contact.html" class="btn btn-minimal py-2 px-4">Proceed to Order &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header & Category Filter Bar -->
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
+            <div>
+                <div class="eyebrow mb-2">02 / Flagship Catalog</div>
+                <h1 class="hero-title mb-1" style="font-size: clamp(2rem, 3.5vw, 2.8rem);">Engineered Hardware.</h1>
+                <p class="text-secondary mb-0">Direct-to-home dispatch with 5-year core hardware coverage.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-glass-subtle filter-pill active-filter py-2 px-3" onclick="filterProducts('all', this)">All Series</button>
+                <button class="btn btn-glass-subtle filter-pill py-2 px-3" onclick="filterProducts('cooling', this)">Cooling</button>
+                <button class="btn btn-glass-subtle filter-pill py-2 px-3" onclick="filterProducts('laundry', this)">Laundry</button>
+            </div>
+        </div>
+
+        <!-- Large Flagship Product Cards -->
+        <div class="row g-4 mb-5">
+            <!-- Product 1: Smart Fridge -->
+            <div class="col-lg-6 product-item" data-category="cooling">
+                <div class="card custom-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="eyebrow">Series 01 &bull; Cooling</span>
+                            <span class="badge bg-white text-dark border rounded-pill px-3 py-1 fw-normal">In Stock</span>
+                        </div>
+
+                        <div class="product-stage mb-4">
+                            <img src="images/fridge.jfif" alt="CoolTech Smart Fridge" title="CoolTech Smart Fridge">
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-baseline mb-2">
+                            <h3 class="fw-bold mb-0" style="letter-spacing: -0.02em;">CoolTech Smart Fridge</h3>
+                            <span class="price-tag">$1,200</span>
+                        </div>
+                        <p class="text-secondary small mb-4">
+                            450L matte stainless dual-zone preservation unit with whisper-quiet inverter compressor and app-controlled humidity zones.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <span class="badge bg-light text-secondary border fw-normal">450L Capacity</span>
+                            <span class="badge bg-light text-secondary border fw-normal">34 dBA Silent</span>
+                            <span class="badge bg-light text-secondary border fw-normal">A+++ Energy</span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-minimal flex-grow-1" onclick="addToCart('CoolTech Smart Fridge', 1200)">
+                                Add to Bag &mdash; $1,200
+                            </button>
+                            <button class="btn btn-glass-subtle px-3" onclick="toggleSpec('spec-fridge')">Specs</button>
+                        </div>
+
+                        <div id="spec-fridge" class="mt-3 p-3 bg-white border rounded-4 small text-secondary" style="display:none;">
+                            <div class="d-flex justify-content-between py-1 border-bottom"><span>Dimensions</span><strong class="text-dark">185 &times; 70 &times; 68 cm</strong></div>
+                            <div class="d-flex justify-content-between py-1 border-bottom"><span>Finish</span><strong class="text-dark">Brushed Obsidian Steel</strong></div>
+                            <div class="d-flex justify-content-between pt-1"><span>Annual Draw</span><strong class="text-dark">165 kWh / yr</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2: Eco Washer -->
+            <div class="col-lg-6 product-item" data-category="laundry">
+                <div class="card custom-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="eyebrow">Series 02 &bull; Laundry</span>
+                            <span class="badge bg-white text-dark border rounded-pill px-3 py-1 fw-normal">In Stock</span>
+                        </div>
+
+                        <div class="product-stage mb-4">
+                            <img src="images/washer.jfif" alt="WashPro Eco Washer" title="WashPro Eco Washer">
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-baseline mb-2">
+                            <h3 class="fw-bold mb-0" style="letter-spacing: -0.02em;">WashPro Eco Washer</h3>
+                            <span class="price-tag">$850</span>
+                        </div>
+                        <p class="text-secondary small mb-4">
+                            9kg direct-drive front-load system with optical fabric sensing, precision micro-dosing, and zero-belt acoustic isolation.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <span class="badge bg-light text-secondary border fw-normal">9kg Drum</span>
+                            <span class="badge bg-light text-secondary border fw-normal">1400 RPM</span>
+                            <span class="badge bg-light text-secondary border fw-normal">Steam Care</span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-minimal flex-grow-1" onclick="addToCart('WashPro Eco Washer', 850)">
+                                Add to Bag &mdash; $850
+                            </button>
+                            <button class="btn btn-glass-subtle px-3" onclick="toggleSpec('spec-washer')">Specs</button>
+                        </div>
+
+                        <div id="spec-washer" class="mt-3 p-3 bg-white border rounded-4 small text-secondary" style="display:none;">
+                            <div class="d-flex justify-content-between py-1 border-bottom"><span>Dimensions</span><strong class="text-dark">85 &times; 60 &times; 56 cm</strong></div>
+                            <div class="d-flex justify-content-between py-1 border-bottom"><span>Motor</span><strong class="text-dark">Brushless Direct Drive</strong></div>
+                            <div class="d-flex justify-content-between pt-1"><span>Water Rating</span><strong class="text-dark">42L per full cycle</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Comparison Table -->
+        <div class="glass-panel p-4 p-md-5 mb-5">
+            <div class="eyebrow mb-1">Technical Matrix</div>
+            <h4 class="fw-bold mb-4">Model Comparison</h4>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Appliance Model</th>
+                            <th>Manufacturer</th>
+                            <th>Core Tech</th>
+                            <th>Warranty</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-semibold">Smart Fridge</td>
+                            <td class="text-secondary">CoolTech</td>
+                            <td class="text-secondary">Dual-Zone Inverter</td>
+                            <td class="text-secondary">5 Years</td>
+                            <td class="fw-bold">$1,200</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold">Eco Washer</td>
+                            <td class="text-secondary">WashPro</td>
+                            <td class="text-secondary">Optical Direct Drive</td>
+                            <td class="text-secondary">5 Years</td>
+                            <td class="fw-bold">$850</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Service & Setup Bento -->
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="glass-panel p-4 h-100">
+                    <div class="eyebrow mb-1">Ownership</div>
+                    <h5 class="fw-bold mb-3">Included Services</h5>
+                    <ul class="list-group list-group-flush small">
+                        <li class="list-group-item">Complimentary white-glove home delivery</li>
+                        <li class="list-group-item">24/7 dedicated hardware support line</li>
+                        <li class="list-group-item">5-year compressor and motor replacement guarantee</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="glass-panel p-4 h-100">
+                    <div class="eyebrow mb-1">Onboarding</div>
+                    <h5 class="fw-bold mb-3">Installation Steps</h5>
+                    <ol class="list-group list-group-numbered list-group-flush small">
+                        <li class="list-group-item">Remove outer transit bolts and protective film carefully.</li>
+                        <li class="list-group-item">Connect power cable directly to a dedicated grounded outlet.</li>
+                        <li class="list-group-item">Run the 3-minute auto-calibration cycle from the touch panel.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-4 mt-5">
+        <p class="mb-0">&copy; 2026 SmartHome Systems</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Interactive Cart & Filter Logic for Products Page
+        let bagItems = [];
+        let bagTotal = 0;
+
+        function addToCart(name, price) {
+            bagItems.push(name);
+            bagTotal += price;
+            $("#cartBanner").slideDown(250);
+            $("#cartSummary").text(bagItems.length + " item(s): " + bagItems.join(", "));
+            $("#cartTotal").text("$" + bagTotal.toLocaleString());
+        }
+
+        function clearCart() {
+            bagItems = [];
+            bagTotal = 0;
+            $("#cartBanner").slideUp(200);
+        }
+
+        function toggleSpec(id) {
+            $("#" + id).slideToggle(220);
+        }
+
+        function filterProducts(category, btn) {
+            $(".filter-pill").removeClass("active-filter");
+            $(btn).addClass("active-filter");
+
+            if (category === "all") {
+                $(".product-item").fadeIn(250);
+            } else {
+                $(".product-item").hide();
+                $('.product-item[data-category="' + category + '"]').fadeIn(250);
+            }
+        }
+    </script>
+</body>
+</html>

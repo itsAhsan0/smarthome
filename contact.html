@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — SmartHome</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="main-header" class="d-flex flex-wrap justify-content-between align-items-center px-4 py-3">
+        <div class="logo">SmartHome.</div>
+        <nav>
+            <a href="index.html" class="text-decoration-none mx-1">Home</a>
+            <a href="products.html" class="text-decoration-none mx-1">Products</a>
+            <a href="contact.html" class="active text-decoration-none mx-1">Register</a>
+            <a href="analytics.html" class="text-decoration-none mx-1">Analytics</a>
+        </nav>
+    </header>
+
+    <main class="container my-5" style="max-width: 1120px;">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-6">
+                <div class="glass-panel p-4 p-md-5">
+                    <h3 class="fw-bold mb-1">Create Account</h3>
+                    <p class="text-muted small mb-4">Register your appliances or request product support.</p>
+                    
+                    <form id="regForm" action="#" method="post" novalidate>
+                        <div class="mb-3">
+                            <label for="fullname" class="form-label small fw-medium">Full Name</label>
+                            <input type="text" id="fullname" name="fullname" class="form-control" placeholder="Ahsan Mehmood" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label small fw-medium">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="name@example.com" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label small fw-medium">Password</label>
+                            <input type="password" id="password" name="password" class="form-control" placeholder="At least 6 characters" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-medium d-block">Primary Interest</label>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" id="kitchen" name="interest" value="kitchen">
+                                <label class="form-check-label small" for="kitchen">Kitchen</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" id="laundry" name="interest" value="laundry">
+                                <label class="form-check-label small" for="laundry">Laundry</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="brand" class="form-label small fw-medium">Preferred Brand</label>
+                            <select id="brand" name="brand" class="form-select">
+                                <option value="cooltech">CoolTech</option>
+                                <option value="washpro">WashPro</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="newsletter" name="newsletter" value="yes">
+                            <label class="form-check-label small text-muted" for="newsletter">Receive product updates and warranty reminders</label>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="message" class="form-label small fw-medium">Notes or Inquiry</label>
+                            <textarea id="message" name="message" class="form-control" rows="3" placeholder="Optional message..."></textarea>
+                        </div>
+
+                        <div class="d-grid">
+                            <input type="submit" class="btn btn-minimal py-2" value="Complete Registration">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-4 mt-5">
+        <p class="mb-0">&copy; 2026 SmartHome Appliances.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

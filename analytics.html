@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics — SmartHome</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="main-header" class="d-flex flex-wrap justify-content-between align-items-center px-4 py-3">
+        <div class="logo">SmartHome.</div>
+        <nav>
+            <a href="index.html" class="text-decoration-none mx-1">Home</a>
+            <a href="products.html" class="text-decoration-none mx-1">Products</a>
+            <a href="contact.html" class="text-decoration-none mx-1">Register</a>
+            <a href="analytics.html" class="active text-decoration-none mx-1">Analytics</a>
+        </nav>
+    </header>
+
+    <main class="container my-5" style="max-width: 1120px;">
+        <div class="mb-4">
+            <h2 class="fw-bold mb-1">Store Overview</h2>
+            <p class="text-muted small">Monthly retail performance and stock metrics.</p>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="card custom-card h-100 p-4">
+                    <span class="text-muted small mb-1">Monthly Revenue</span>
+                    <h3 class="fw-bold mb-1">$24,500</h3>
+                    <span class="text-success small fw-medium">+12.4% vs last month</span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card custom-card h-100 p-4">
+                    <span class="text-muted small mb-1">Units Dispatched</span>
+                    <h3 class="fw-bold mb-1">142</h3>
+                    <span class="text-success small fw-medium">+5.1% vs last month</span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card custom-card h-100 p-4">
+                    <span class="text-muted small mb-1">Low Stock Items</span>
+                    <h3 class="fw-bold mb-1">3</h3>
+                    <span class="text-danger small fw-medium">Restock recommended</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="glass-panel p-4 h-100">
+                    <h5 class="fw-semibold mb-4">Inventory Capacity</h5>
+                    
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="fw-medium">Smart Fridges</span>
+                            <span class="text-muted">75%</span>
+                        </div>
+                        <div class="progress" style="height: 6px; background: rgba(0,0,0,0.06);">
+                            <div class="progress-bar bg-dark" role="progressbar" style="width: 75%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="fw-medium">Eco Washers</span>
+                            <span class="text-muted">40%</span>
+                        </div>
+                        <div class="progress" style="height: 6px; background: rgba(0,0,0,0.06);">
+                            <div class="progress-bar bg-secondary" role="progressbar" style="width: 40%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-1">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="fw-medium">Microwaves</span>
+                            <span class="text-danger fw-medium">15% (Low)</span>
+                        </div>
+                        <div class="progress" style="height: 6px; background: rgba(0,0,0,0.06);">
+                            <div class="progress-bar bg-danger" role="progressbar" style="width: 15%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="glass-panel p-4 h-100">
+                    <h5 class="fw-semibold mb-3">Category Breakdown</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Units</th>
+                                    <th>Revenue</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-medium">Refrigeration</td>
+                                    <td class="text-muted">58</td>
+                                    <td class="fw-semibold">$12,400</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">Laundry</td>
+                                    <td class="text-muted">45</td>
+                                    <td class="fw-semibold">$8,200</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">Small Kitchen</td>
+                                    <td class="text-muted">39</td>
+                                    <td class="fw-semibold">$3,900</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-4 mt-5">
+        <p class="mb-0">&copy; 2026 SmartHome Appliances.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHome — Architectural Appliances</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Custom SVG Brand Mark */
+        .brand-mark {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: #09090b;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .logo-wrap:hover .brand-mark {
+            transform: rotate(90deg);
+        }
+
+        /* Live Status Pulse */
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            display: inline-block;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+            animation: pulseDot 2s infinite;
+        }
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* Interactive Mode Switcher Pills */
+        .mode-switch {
+            background: rgba(9, 9, 11, 0.04);
+            padding: 4px;
+            border-radius: 100px;
+            display: inline-flex;
+            gap: 4px;
+        }
+        .mode-btn {
+            border: none;
+            background: transparent;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 100px;
+            color: #52525b;
+            transition: all 0.2s ease;
+        }
+        .mode-btn.active-mode {
+            background: #ffffff;
+            color: #09090b;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .spec-pill {
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 100px;
+            background: rgba(9, 9, 11, 0.04);
+            color: #52525b;
+            font-weight: 500;
+        }
+
+        .interactive-card {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Pill Header with Custom Geometric Logo -->
+    <header id="main-header" class="d-flex justify-content-between align-items-center px-4 py-2">
+        <a href="index.html" class="logo logo-wrap text-decoration-none d-flex align-items-center gap-2">
+            <span class="brand-mark">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                    <circle cx="17.5" cy="17.5" r="3.5"/>
+                </svg>
+            </span>
+            <span>SmartHome.</span>
+        </a>
+        <nav>
+            <a href="index.html" class="active text-decoration-none">Home</a>
+            <a href="products.html" class="text-decoration-none">Products</a>
+            <a href="contact.html" class="text-decoration-none">Register</a>
+            <a href="analytics.html" class="text-decoration-none">Analytics</a>
+        </nav>
+    </header>
+
+    <main class="container my-5" style="max-width: 960px;">
+        <!-- Editorial Glass Hero -->
+        <section class="glass-panel p-5 mb-4 position-relative overflow-hidden">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="status-dot"></span>
+                        <span class="eyebrow">01 / Residential Systems &bull; Online</span>
+                    </div>
+                    <h1 class="hero-title mb-3">Quiet precision for modern spaces.</h1>
+                    <p class="text-secondary mb-4" style="max-width: 480px; font-size: 1.02rem; line-height: 1.6;">
+                        Engineered with brushed steel acoustics and low-draw inverter cores for effortless daily living.
+                    </p>
+                    
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <a href="products.html" class="btn btn-minimal">Explore Series</a>
+                        <button id="promoBtn" class="btn btn-glass-subtle" onclick="generatePromo()">Member Code</button>
+                        <button id="faqBtn" class="btn btn-glass-subtle">Delivery Terms</button>
+                    </div>
+
+                    <!-- Interactive JS & jQuery Output -->
+                    <div class="mt-3">
+                        <span id="promoDisplay" class="px-3 py-1 rounded-pill bg-white border small" style="display:none;"></span>
+                    </div>
+                    <div id="faqContent" class="mt-3 p-3 bg-white border rounded-4 small text-secondary" style="display:none; max-width: 460px;">
+                        <strong class="text-dark d-block mb-1">White-Glove Installation</strong>
+                        Complimentary doorstep delivery and calibration included on orders exceeding $500.
+                    </div>
+                </div>
+
+                <!-- Interactive Live Telemetry Column -->
+                <div class="col-lg-4 mt-4 mt-lg-0 border-start ps-lg-4" style="border-color: rgba(9,9,11,0.08) !important;">
+                    <div class="mb-3">
+                        <div class="eyebrow mb-2">Simulate Mode</div>
+                        <div class="mode-switch">
+                            <button class="mode-btn active-mode" onclick="setSystemMode('eco', this)">Eco</button>
+                            <button class="mode-btn" onclick="setSystemMode('turbo', this)">Turbo</button>
+                            <button class="mode-btn" onclick="setSystemMode('night', this)">Night</button>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="eyebrow mb-1">Power Draw</div>
+                        <div id="stat-power" class="fw-bold fs-5">42W &bull; A+++</div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="eyebrow mb-1">Acoustic Output</div>
+                        <div id="stat-noise" class="fw-bold fs-5">34 dBA (Whisper)</div>
+                    </div>
+                    <div>
+                        <div class="eyebrow mb-1">Core Warranty</div>
+                        <div class="fw-bold fs-5">5-Year Direct</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Bento Grid (Click cards to reveal quick specs) -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-7">
+                <div class="card custom-card interactive-card p-4 h-100 d-flex flex-column justify-content-between" onclick="$('#cat-fridge-detail').slideToggle(200)">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="eyebrow">Category 01</span>
+                            <span class="spec-pill">Dual-Zone Cooling +</span>
+                        </div>
+                        <dl class="mb-0">
+                            <dt class="fw-bold fs-4 mb-1" style="letter-spacing: -0.02em;">Refrigeration</dt>
+                            <dd class="text-secondary small mb-0">Matte stainless interiors with independent humidity control to preserve freshness longer.</dd>
+                        </dl>
+                    </div>
+                    <div id="cat-fridge-detail" class="mt-3 pt-3 border-top small text-secondary" style="display:none; border-color: rgba(9,9,11,0.08) !important;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span>Flagship: <strong>CoolTech 450L</strong> &mdash; $1,200</span>
+                            <a href="products.html" class="text-dark fw-semibold text-decoration-none">View &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="card custom-card interactive-card p-4 h-100 d-flex flex-column justify-content-between" onclick="$('#cat-washer-detail').slideToggle(200)">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="eyebrow">Category 02</span>
+                            <span class="spec-pill">Direct Drive +</span>
+                        </div>
+                        <dl class="mb-0">
+                            <dt class="fw-bold fs-4 mb-1" style="letter-spacing: -0.02em;">Laundry</dt>
+                            <dd class="text-secondary small mb-0">Vibration-dampened wash cycles engineered for delicate fabrics.</dd>
+                        </dl>
+                    </div>
+                    <div id="cat-washer-detail" class="mt-3 pt-3 border-top small text-secondary" style="display:none; border-color: rgba(9,9,11,0.08) !important;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span>Flagship: <strong>WashPro 9kg</strong> &mdash; $850</span>
+                            <a href="products.html" class="text-dark fw-semibold text-decoration-none">View &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subtle Compliance Bar -->
+        <div class="px-2 py-2 d-flex justify-content-between align-items-center flex-wrap small text-muted">
+            <span>Meets federal environmental &amp; power consumption standards.</span>
+            <a href="https://www.energystar.gov" target="_blank" class="text-dark text-decoration-none fw-semibold">Energy Star Spec &rarr;</a>
+        </div>
+    </main>
+
+    <footer class="text-center py-4 mt-5">
+        <p class="mb-0">&copy; 2026 SmartHome Systems</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Interactive System Mode Telemetry Simulator
+        function setSystemMode(mode, btn) {
+            $(".mode-btn").removeClass("active-mode");
+            $(btn).addClass("active-mode");
+
+            const specs = {
+                eco:   { power: "42W • A+++",  noise: "34 dBA (Whisper)" },
+                turbo: { power: "115W • Boost", noise: "46 dBA (Active)" },
+                night: { power: "28W • Silent", noise: "26 dBA (Near-Zero)" }
+            };
+
+            $("#stat-power").fadeOut(120, function() {
+                $(this).text(specs[mode].power).fadeIn(150);
+            });
+            $("#stat-noise").fadeOut(120, function() {
+                $(this).text(specs[mode].noise).fadeIn(150);
+            });
+        }
+    </script>
+</body>
+</html>
